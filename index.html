@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Archisha 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="music" autoplay></audio>
+
+<section class="page active" data-song="agar.mp3">
+  <h1>Hi Archisha ✨</h1>
+  <p>Before this year begins,<br> I wanted you to feel something real.</p>
+</section>
+
+<section class="page" data-song="agar.mp3">
+  <h1>You & Me 🤍</h1>
+  <p>Some people change years,<br> some people change lives.<br><b>You changed mine.</b></p>
+</section>
+
+<section class="page" data-song="tere.mp3">
+  <h1>Tere Bina 🌙</h1>
+  <p>Things still move,<br> but nothing feels complete.</p>
+</section>
+
+<section class="page" data-song="paro.mp3">
+  <h1>You Are Paro 🌸</h1>
+  <p>You’re not just a feeling,<br> you’re a habit I never want to lose.</p>
+</section>
+
+<section class="page" data-song="paro.mp3">
+  <h1>Happy New Year 💖</h1>
+  <p><b>Archisha</b>,<br> if this year has a favorite moment,<br> I hope it’s always you.</p>
+  <button onclick="restart()">Replay 💫</button>
+</section>
+
+<script>
+let pages = document.querySelectorAll(".page");
+let music = document.getElementById("music");
+let current = 0;
+
+function showPage(index){
+  pages.forEach(p => p.classList.remove("active"));
+  pages[index].classList.add("active");
+  music.src = pages[index].dataset.song;
+  music.volume = 0.5;
+  music.play();
+}
+
+document.addEventListener("click", () => {
+  if(current < pages.length - 1){
+    current++;
+    showPage(current);
+  }
+});
+
+function restart(){
+  current = 0;
+  showPage(current);
+}
+</script>
+
+</body>
+</html>
